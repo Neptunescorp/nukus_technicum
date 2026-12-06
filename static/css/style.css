@@ -932,3 +932,351 @@ footer a:hover {
         transition-duration: .01ms !important;
     }
 }
+
+
+
+
+/* =========================================
+   WINTER SNOW ANIMATION
+   NUKUS 3-SONLI TEXNIKUM
+========================================= */
+
+
+/* =========================================
+   NUKUS TECHNIKUM - WINTER EDITION
+========================================= */
+
+/* 1. SNOWFALL */
+
+.snowflake {
+    position: fixed;
+    top: -30px;
+    left: 0;
+    z-index: 1040;
+    color: #fff;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+    text-shadow: 0 0 7px rgba(255,255,255,.7);
+    animation: winterSnowfall linear infinite;
+}
+
+@keyframes winterSnowfall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(35px, 50vh, 0) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(-20px, 110vh, 0) rotate(360deg);
+    }
+}
+
+/* 2. SPARKLING SNOW PARTICLES */
+
+.snow-sparkle {
+    position: fixed;
+    z-index: 1040;
+    pointer-events: none;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 8px 3px rgba(255,255,255,.5);
+    animation: sparkleGlow ease-in-out infinite;
+}
+
+@keyframes sparkleGlow {
+    0%, 100% {
+        opacity: .1;
+        transform: scale(.5);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+}
+
+/* 3. SNOW ACCUMULATION AT SCREEN BOTTOM */
+
+.snow-ground {
+    position: fixed;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 32px;
+    z-index: 1040;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 100%,
+            #ffffff 0%,
+            #eaf5ff 65%,
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse at 40% 100%,
+            #ffffff 0%,
+            #eaf5ff 65%,
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse at 75% 100%,
+            #ffffff 0%,
+            #eaf5ff 65%,
+            transparent 70%
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(255,255,255,.9),
+            #eaf5ff
+        );
+
+    border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+    filter: drop-shadow(0 -3px 8px rgba(255,255,255,.2));
+}
+
+/* 4. ANIMATED SNOWMAN */
+
+.winter-snowman {
+    position: fixed;
+    right: 25px;
+    bottom: 18px;
+    width: 75px;
+    height: 115px;
+    z-index: 1041;
+    pointer-events: none;
+    animation: snowmanFloat 3s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes snowmanFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-7px) rotate(2deg);
+    }
+}
+
+.snowman-head {
+    position: absolute;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff, #dcecf9);
+    top: 0;
+    left: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.snowman-body {
+    position: absolute;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff, #dcecf9);
+    bottom: 0;
+    left: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);
+}
+
+.snowman-eye {
+    position: absolute;
+    top: 13px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #0f172a;
+}
+
+.snowman-eye.left { left: 12px; }
+.snowman-eye.right { right: 12px; }
+
+.snowman-nose {
+    position: absolute;
+    top: 21px;
+    left: 21px;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 12px solid #f59e0b;
+}
+
+.snowman-scarf {
+    position: absolute;
+    top: 39px;
+    left: 13px;
+    width: 49px;
+    height: 9px;
+    border-radius: 5px;
+    background: #f59e0b;
+    z-index: 2;
+}
+
+.snowman-scarf::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 20px;
+    right: 8px;
+    top: 5px;
+    background: #f59e0b;
+    border-radius: 0 0 5px 5px;
+}
+
+/* 5. SNOW ON/OFF BUTTON */
+
+.snow-toggle {
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 25px;
+    padding: 8px 15px;
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all .3s ease;
+    cursor: pointer;
+}
+
+.snow-toggle:hover {
+    background: #f59e0b;
+    color: #0f172a;
+    border-color: #f59e0b;
+}
+
+.snow-toggle:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+}
+
+/* SNOW DISABLED */
+
+body.snow-disabled .snowflake,
+body.snow-disabled .snow-sparkle,
+body.snow-disabled .snow-ground,
+body.snow-disabled .winter-snowman {
+    display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .winter-snowman {
+        right: 10px;
+        bottom: 12px;
+        transform: scale(.8);
+        transform-origin: bottom right;
+    }
+
+    .snow-ground {
+        height: 20px;
+    }
+
+    .snow-toggle {
+        font-size: 12px;
+        padding: 6px 11px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .snowflake,
+    .snow-sparkle,
+    .winter-snowman {
+        display: none !important;
+        animation: none !important;
+    }
+}
+
+
+
+/* WINTER NAVBAR BUTTON - FINAL FIX */
+
+.navbar .snow-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px;
+
+    white-space: nowrap !important;
+    min-width: 115px;
+    width: auto !important;
+
+    padding: 9px 16px !important;
+
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 30px !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    box-shadow: none !important;
+    transition: all 0.3s ease;
+}
+
+.navbar .snow-toggle:hover {
+    background: #f59e0b !important;
+    color: #0f172a !important;
+    border-color: #f59e0b !important;
+}
+
+.navbar .snow-toggle:focus {
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2) !important;
+}
+
+@media (max-width: 991px) {
+    .navbar .snow-toggle {
+        margin: 8px 0;
+    }
+}
+
+/* WINTER SNOW GROUND */
+
+.snow-ground {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 35px !important;
+    z-index: 1040 !important;
+    pointer-events: none !important;
+    background:
+        radial-gradient(ellipse at 15% 100%, white 0%, #eaf5ff 70%, transparent 72%),
+        radial-gradient(ellipse at 50% 100%, white 0%, #eaf5ff 70%, transparent 72%),
+        radial-gradient(ellipse at 85% 100%, white 0%, #eaf5ff 70%, transparent 72%);
+}
+
+/* SNOWMAN VISIBILITY */
+
+.winter-snowman {
+    display: block !important;
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 20px !important;
+    width: 75px !important;
+    height: 115px !important;
+    z-index: 1042 !important;
+    pointer-events: none !important;
+}
+
+.winter-snowman .snowman-head,
+.winter-snowman .snowman-body {
+    display: block !important;
+}
+
+@media (max-width: 767px) {
+    .winter-snowman {
+        right: 10px !important;
+        bottom: 12px !important;
+        transform: scale(.8);
+        transform-origin: bottom right;
+    }
+}
